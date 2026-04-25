@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS2 Economy Expert - Buy Management</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-title">EKONOMI CS2</span>
+          <span class="logo-sub">Sistem Pakar Rekomendasi</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Optimasi Strategi</div>
+      <h1 class="hero-title">Sistem Pakar Sederhana untuk <br><span class="hero-gradient">Saran Pembelian Senjata di Game CS2</span></h1>
+      <p class="hero-desc">Sistem pakar yang membantu pemain pemula mengambil keputusan belanja senjata secara optimal layaknya pro player.</p>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">$16rb</span>
+        <span class="stat-label">Uang Maksimal</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">Aturan</span>
+        <span class="stat-label">Berbasis Poin</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">Eko</span>
+        <span class="stat-label">Optimasi</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="main-container">
+    <!-- Input Panel -->
+    <section class="glass-card">
+      <div class="panel-header">
+        <div class="panel-icon icon-blue">💰</div>
+        <div>
+          <h2 class="panel-title">Data Ekonomi Tim</h2>
+          <p class="panel-subtitle">Masukkan kondisi keuangan ronde saat ini</p>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-label-row">
+          <label class="input-label">Rata-rata Uang Tim <span class="label-sub">(Avg Cash)</span></label>
+          <input type="number" id="avgMoneyInput" value="3000" class="value-input">
+        </div>
+        <div class="slider-track-wrap">
+          <input type="range" id="avgMoneySlider" min="0" max="16000" step="50" value="3000" class="slider slider-orange">
+          <div class="slider-marks">
+            <span>$0</span>
+            <span>$8000</span>
+            <span>$16000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" style="margin-bottom: 1rem;">Kondisi Ronde & Pertandingan</label>
+        
+        <div class="toggle-group">
+          <div class="toggle-item">
+            <span>Ronde Sebelumnya Menang?</span>
+            <label class="switch">
+              <input type="checkbox" id="lastResultToggle" checked>
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <span>Ronde Terakhir (Match Point)?</span>
+            <label class="switch">
+              <input type="checkbox" id="lastRoundToggle">
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-top: 1.5rem;">
+        <div class="input-label-row">
+          <label class="input-label">Kekalahan Beruntun <span class="label-sub">(Lose Streak)</span></label>
+          <span id="streakVal" class="value-input">0</span>
+        </div>
+        <div class="slider-track-wrap">
+          <input type="range" id="streakSlider" min="0" max="10" step="1" value="0" class="slider slider-blue">
+          <div class="slider-marks">
+            <span>0</span>
+            <span>5</span>
+            <span>10+</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="calcBtn" class="calc-btn">DAPATKAN REKOMENDASI</button>
+    </section>
+
+    <!-- Result Panel -->
+    <section class="glass-card">
+      <div class="panel-header">
+        <div class="panel-icon icon-gold">🎯</div>
+        <div>
+          <h2 class="panel-title">Rekomendasi Strategi</h2>
+          <p class="panel-subtitle">Berdasarkan kalkulasi poin sistem pakar</p>
+        </div>
+      </div>
+
+      <div class="result-dashboard">
+        <div class="score-display">
+          <div class="score-circle">
+            <span id="totalPoints" class="score-num">0</span>
+            <span class="score-label">POIN</span>
+          </div>
+        </div>
+
+        <div id="decisionBadge" class="decision-badge">
+          <div class="badge-icon">🛡️</div>
+          <div>
+            <span id="decisionText" class="badge-title">Analisis...</span>
+            <span id="recommendationText" class="badge-desc">Silakan klik tombol hitung.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-section">
+        <h3 class="section-label">Detail Perhitungan Poin</h3>
+        <ul id="detailsList" class="details-list">
+          <li class="empty-state">Data akan muncul di sini</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <span class="footer-title">CS2 BUY MANAGEMENT</span>
+        <span class="footer-sub">Sistem Pakar Sederhana · Strategi Ekonomi Pemula</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="ui.js"></script>
+</body>
+</html>
